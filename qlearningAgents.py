@@ -17,7 +17,6 @@ from learningAgents import ReinforcementAgent
 from featureExtractors import *
 
 import random,util,math
-import numpy as np
 
 class QLearningAgent(ReinforcementAgent):
     """
@@ -188,8 +187,10 @@ class ApproximateQAgent(PacmanQAgent):
         newWeights = util.Counter()
         features = self.featExtractor.getFeatures(state, action)
         for feature in features:
-            newWeights[feature] = self.weights[feature] + self.alpha * features[feature] * (reward + self.discount * self.computeValueFromQValues(nextState) - self.getQValue(state, action))
-        self.weights = newWeights
+            newWeights[feature] = self.alpha * features[feature] * (reward + self.discount * self.computeValueFromQValues(nextState) - self.getQValue(state, action))
+        for weight in newWeights:
+            self.weights[weight] += newWeights[weight]
+        print(newWeights)
 
     def final(self, state):
         "Called at the end of each game."
